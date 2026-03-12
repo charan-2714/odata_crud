@@ -1,0 +1,15 @@
+/* Enter your custom styles here */
+
+/* .sapMObjStatusError .sapMObjStatusText{
+    font-weight: bold;
+}
+.sapMObjStatusWarning .sapMObjStatusText {
+    font-size: medium;
+} */
+
+.boldTxt{
+    font-weight: bold;
+}
+.mediumTxt{
+    font-size: medium;
+}

@@ -1,0 +1,53 @@
+<mvc:View controllerName="odatacrud.controller.Main"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m">
+    <Page id="page" title="{i18n>title}">
+
+        <subHeader>
+            <Toolbar>
+
+                <Title text="Products"/>
+
+                <ToolbarSpacer/>
+
+                <Button text="Create" icon="sap-icon://add" type="Emphasized" press=".onCreate"/>
+
+                <Button text="Edit" icon="sap-icon://edit" press="onEdit"/>
+
+                <Button text="Delete" icon="sap-icon://delete" type="Negative" press="onDelete"/>
+
+            </Toolbar>
+        </subHeader>
+
+        <Table id="idProduct" mode="SingleSelectMaster" items="{/Products}">
+            <columns>
+                <Column >
+                    <Text text="ProductID"></Text>
+                </Column>
+                <Column>
+                    <Text text="Product Name"/>
+                </Column>
+                <Column>
+                    <Text text="Price"/>
+                </Column>
+                <Column>
+                    <Text text="Units In Stock"/>
+                </Column>
+            </columns>
+
+            <items>
+                <ColumnListItem>
+                    <cells>
+                        <Text text="{ProductID}"></Text>
+                        <Text text="{ProductName}"/>
+                        <Text text="{UnitPrice}"/>
+                        <ObjectStatus text="{UnitsInStock}" state="{
+                            path: 'UnitsInStock',
+                            formatter: 'odatacrud.controller.Main.prototype.formatter.stockState'
+                        }" />
+                    </cells>
+                </ColumnListItem>
+            </items>
+        </Table>
+    </Page>
+</mvc:View>
